@@ -17,6 +17,17 @@
         #points-list .point-row .guiding-words { display:block; font-size:.78rem; font-weight:700; color:#5b6484; margin-bottom:3px; }
         .unit-name { text-align: center; color: #4b5480; font-weight: 700;
             font-size: clamp(.86rem, 3.4vw, .98rem); margin: -4px 0 10px; }
+
+/* ==== header: grade bar + unit/lesson chips ==== */
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#eaf6f2,#e8f1f8);border:1px solid #d6e7e1;border-radius:14px;padding:8px 14px;margin:0 0 12px}
+.ph-title{font-weight:800;color:#155949;font-size:.92rem;letter-spacing:.01em}
+.ph-year{background:#fff;color:#155949;font-weight:700;font-size:.78rem;border-radius:999px;padding:3px 10px;border:1px solid #d6e7e1}
+.ul-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.ul-chips .kchip{display:inline-block;font-weight:700;font-size:.86rem;border-radius:999px;padding:4px 12px;line-height:1.45}
+.ul-chips .kunit{background:#e7f1f6;color:#1c4f66;border:1px solid #cfe4ec}
+.ul-chips .klesson{background:#155949;color:#fff}
+#ux-stop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2000;width:62px;height:62px;border-radius:50%;border:3px solid #fff;background:#dc2626;color:#fff;font:700 13px/1.3 Cairo,sans-serif;box-shadow:0 8px 20px rgba(220,38,38,.4);cursor:pointer;display:none}
+#ux-stop.on{display:block}
 </style>
     <style>
         :root {
@@ -696,8 +707,8 @@
 
 <div class="container">
 
-    <div class="page-head"><span class="ph-title">Primary 3 – English</span><span class="ph-year">2026 / 2027</span></div>
-    <div class="main-header">
+    <div class="page-head"><span class="ph-title">Prim 3 – English</span><span class="ph-year">2026 / 2027</span></div>
+    <div class="ul-chips"><span class="kchip kunit">Unit 1</span><span class="kchip klesson">Lesson 1</span></div><div class="main-header">
         <h1>Safety at Home</h1>
         <h2>الوحدة الأولى · الدرس الأول: الأمان في المنزل</h2>
     </div>
@@ -1709,92 +1720,7 @@ const CLIP_GB = ["SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMwAAAAAAAAAAAAAA//
 
 
 <script id="ul-meta">window.__UL={grade:3,unit:1,lesson:"1"};</script>
-<script id="ul-fix">
-(function(){
-  var M = window.__UL || {};
-  function txt(el){ return (el && el.innerText || '').trim(); }
-  function applyHead(){
-    var u = M.unit, l = M.lesson;
-    if(!u) return;
-    var lt = document.getElementById('lessonTitle');
-    if(lt){
-      var t = txt(lt);
-      if(t && !/unit\s*\d/i.test(t)){ lt.innerText = 'Unit ' + u + ' \u00b7 ' + t; }
-      return;
-    }
-    var h1 = document.querySelector('h1');
-    if(h1){
-      var t1 = txt(h1);
-      if(t1 && !/unit\s*\d/i.test(t1)){
-        if(/unit\s*:/i.test(t1)) h1.innerHTML = h1.innerHTML.replace(/unit\s*:/i, 'Unit ' + u + ':');
-        else h1.innerHTML = 'Unit ' + u + ' \u00b7 ' + h1.innerHTML;
-      }
-    }
-    var h2 = document.querySelector('h2');
-    if(h2 && l){
-      var t2 = txt(h2);
-      if(t2 && /lesson/i.test(t2) && !/lessons?\s*\d/i.test(t2)){
-        if(/lesson\s*:/i.test(t2)) h2.innerHTML = h2.innerHTML.replace(/lesson\s*:/i, 'Lesson ' + l + ':');
-        else h2.innerHTML = 'Lesson ' + l + ' \u00b7 ' + h2.innerHTML;
-      }
-    }
-  }
-  function normTable(t){
-    if(!t || t.classList.contains('verb-table')) return;
-    if(t.getAttribute && t.getAttribute('data-kind') === 'def') return;
-    var body = t.tBodies[0]; if(!body) return;
-    var rows = [].slice.call(body.rows); if(!rows.length) return;
-    var maxc = 0;
-    for(var i=0;i<rows.length;i++) maxc = Math.max(maxc, rows[i].children.length);
-    if(maxc <= 2) return;
-    var cells = [].slice.call(body.querySelectorAll('td'));
-    if(!cells.length) return;
-    if(!t.querySelector('thead')){
-      var th = document.createElement('thead');
-      th.innerHTML = '<tr><th>Word</th><th>Meaning</th></tr>';
-      t.insertBefore(th, t.firstChild);
-    }
-    while(body.firstChild) body.removeChild(body.firstChild);
-    for(var j=0;j<cells.length;j+=2){
-      var tr = document.createElement('tr');
-      tr.appendChild(cells[j]);
-      if(cells[j+1]) tr.appendChild(cells[j+1]);
-      body.appendChild(tr);
-    }
-    if(!t.classList.contains('vocab-table')) t.classList.add('vocab-table');
-  }
-  function fixTables(){
-    var tables = [].slice.call(document.querySelectorAll('table'));
-    for(var i=0;i<tables.length;i++){ try{ normTable(tables[i]); }catch(e){} }
-  }
-  function fixPlay(){
-    /* The page's own section handler already queues every row of a table section and every
-       sentence of a reading / letter block (the story page queues each part the same way).
-       Replacing it was what made section buttons read one item and reading buttons silent,
-       so leave it in place. */
-    return;
-  }
 
-  function moveQuizLast(){
-    var qs = [].slice.call(document.querySelectorAll('.mcq-exercise'));
-    for(var i=0;i<qs.length;i++){
-      var q = qs[i], par = q.parentNode;
-      if(!par) continue;
-      var last = null;
-      for(var n=q.nextElementSibling; n; n=n.nextElementSibling){
-        var cls = (n.className || '') + ' ' + (n.id || '');
-        if(/signature|metadata|sender|closing|sign-off/i.test(cls)) last = n;
-      }
-      if(last && last.parentNode === par) par.insertBefore(q, last.nextSibling);
-    }
-  }
-  function run(){ try{ applyHead(); }catch(e){} try{ fixTables(); }catch(e){} try{ fixPlay(); }catch(e){} try{ moveQuizLast(); }catch(e){} }
-  setInterval(function(){ try{ fixTables(); }catch(e){} try{ moveQuizLast(); }catch(e){} }, 800);
-  if(document.readyState === 'complete') setTimeout(run, 120);
-  window.addEventListener('load', function(){ setTimeout(run, 120); });
-  document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 80); });
-})();
-</script>
 <style id="ux2">
 html{scroll-behavior:smooth}
 .container .main-header h2{font-size:1.05rem!important;font-weight:700!important;margin:0 0 8px!important}
