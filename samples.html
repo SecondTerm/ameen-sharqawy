@@ -40,6 +40,16 @@ h2{font-size:19px;margin:26px 0 4px;color:var(--navy);}
 footer{margin-top:18px;text-align:center;color:#a3a0bd;font-size:12px;}
 
 </style>
+
+<style>
+.tiles{display:grid;gap:16px;margin-top:6px}
+.tile{display:block;text-decoration:none;border:1px solid #e6e2d8;border-radius:18px;padding:22px 20px;background:linear-gradient(180deg,#fffdf8,#fbf7ee);box-shadow:0 6px 18px rgba(31,27,22,.06)}
+.tile .t-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;background:#f0ece1}
+.tile .t-name{display:block;font-family:'BB Serif',serif;font-size:24px;color:#1f1b16;margin-bottom:6px}
+.tile .t-desc{display:block;font-size:15px;line-height:1.7;color:#5b5347}
+.tile .t-go{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:#1f6f5c}
+.back{display:inline-block;margin:0 0 14px;font-size:15px;color:#5b5347;text-decoration:none}
+</style>
 </head>
 <body>
 <div id="brandbar" class="bb2" dir="ltr">
@@ -52,36 +62,27 @@ footer{margin-top:18px;text-align:center;color:#a3a0bd;font-size:12px;}
 <div class="wrap">
   <div class="hero">
     <h1>عينات مجانية</h1>
-    <p>اختار الصف وافتح العينة على طول. القاموس الناطق: كل درس بصوته المسجل، أمريكاني وبريطاني، ويشتغل من غير نت. والتسميع: تدريب على كلمات الدرس في 4 مراحل.</p>
+    <p>اختار اللي تحب تشوفه: القاموس الناطق، أو ملفات التسميع.</p>
   </div>
-  <h2>القاموس الناطق</h2>
-  <p class="hint">عينة درس من كل صف — دوس على الصف يفتح.</p>
-  <div class="grid">
-<a class="card" href="prim1.html"><span class="badge">01</span><span class="txt"><span class="grade">أولى ابتدائي</span><span class="sub">Days of the week</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prim2.html"><span class="badge">02</span><span class="txt"><span class="grade">تانية ابتدائي</span><span class="sub">At the Park</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prim3.html"><span class="badge">03</span><span class="txt"><span class="grade">تالتة ابتدائي</span><span class="sub">Safety at Home</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prim4.html"><span class="badge">04</span><span class="txt"><span class="grade">رابعة ابتدائي</span><span class="sub">My Environment</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prim5.html"><span class="badge">05</span><span class="txt"><span class="grade">خامسة ابتدائي</span><span class="sub">Show Your Talent</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prim6.html"><span class="badge">06</span><span class="txt"><span class="grade">سادسة ابتدائي</span><span class="sub">A Visit to the Art Gallery</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prep1.html"><span class="badge">07</span><span class="txt"><span class="grade">أولى إعدادي</span><span class="sub">The Royal Parade</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prep2.html"><span class="badge">08</span><span class="txt"><span class="grade">تانية إعدادي</span><span class="sub">School Rules</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="prep3.html"><span class="badge">09</span><span class="txt"><span class="grade">تالتة إعدادي</span><span class="sub">The History of Sport</span></span><span class="go">&rsaquo;</span></a>
+  <div class="tiles">
+    <a class="tile" href="samples-qamoos.html">
+      <span class="t-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="#1f6f5c" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-1 7-4.6 7-8.8s-3-7.8-7-8.8z"/></svg></span>
+      <span class="t-name">القاموس الناطق</span>
+      <span class="t-desc">كل درس بصوته المسجل، أمريكاني وبريطاني، ويشتغل على الموبايل من غير نت.</span>
+      <span class="t-go">شوف عينات الصفوف &rsaquo;</span>
+    </a>
+    <a class="tile" href="samples-tasmee3.html">
+      <span class="t-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="#1f6f5c" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 4h8v2H8v-2zm0-8h3v2H8V9z"/></svg></span>
+      <span class="t-name">ملفات التسميع</span>
+      <span class="t-desc">تدريب على كلمات الدرس في 4 مراحل — بطاقات، اختيار، إملاء، توصيل — والنتيجة تتبعت للمعلم.</span>
+      <span class="t-go">شوف عينات التسميع &rsaquo;</span>
+    </a>
   </div>
-  <h2>التسميع</h2>
-  <p class="hint">بطاقات، اختيار من متعدد، إملاء، توصيل — والنتيجة تتبعت للمعلم على الواتس.</p>
-  <div class="grid">
-<a class="card" href="tasmee3-prim1.html"><span class="badge">01</span><span class="txt"><span class="grade">أولى ابتدائي</span><span class="sub">Unit 1 · Lesson 1</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="tasmee3-prim4.html"><span class="badge">02</span><span class="txt"><span class="grade">رابعة ابتدائي</span><span class="sub">Unit 1 · Lesson 1</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="tasmee3-prep1.html"><span class="badge">03</span><span class="txt"><span class="grade">أولى إعدادي</span><span class="sub">Unit 7 · Lesson 1&2</span></span><span class="go">&rsaquo;</span></a>
-<a class="card" href="tasmee3-prep3.html"><span class="badge">04</span><span class="txt"><span class="grade">تالتة إعدادي</span><span class="sub">Unit 7 · Lesson 1&2</span></span><span class="go">&rsaquo;</span></a>
-  </div>
-  <div class="note">التسميع متاح للصفوف اللي فوق دلوقتي. عايز تسميع لصف تاني أو لوحدة معينة؟ كلمني وأعمله.</div>
+
   <div class="cta">
-    <b>عايز عينة صف تاني؟</b>
-    <span>أو نسخة باسمك ورقمك لعندك — بنعملها وتبقى ملكك.</span>
-    <a href="https://wa.me/201279217092" target="_blank" rel="noopener">واتساب 01279217092</a>
+    <div class="cta-t">عايز عينة صف تاني؟</div>
+    <div class="cta-s">أو نسخة باسمك ورقمك — يبعتلك واحدة من الاتنين.</div>
+    <a class="cta-btn" href="https://wa.me/201279217092">واتساب 01279217092</a>
   </div>
-  <footer>Mr. Ameen Sharqawy · 2026 / 2027</footer>
-</div>
-</body>
-</html>
+  <div class="foot">Mr. Ameen Sharqawy · 2026 / 2027</div>
+</div></body></html>
